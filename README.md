@@ -104,10 +104,22 @@ cada día sin hacerlo a mano. Si la soda cierra antes, el administrador puede ge
 ## Usuarios de prueba
 | Usuario | Clave | Rol | Puede entrar a |
 |---|---|---|---|
-| `admin` | `admin123` | Administrador (y encargado) | Productos, categorías, alertas, proveedores, usuarios y pedidos |
+| `admin` | `admin123` | Administrador (y encargado) | Productos, categorías, alertas, proveedores, usuarios, cierres y pedidos |
 | `encargado` | `encargado123` | Encargado | Pedidos de hoy |
 
 Los permisos de cada ruta se leen de la tabla `ruta` (Spring Security). El menú, el carrito y la confirmación del pedido son públicos.
+
+## Pruebas funcionales
+| Caso | Resultado obtenido |
+|---|---|
+| Agregar un producto agotado | El botón está deshabilitado y no se agrega |
+| Confirmar pedido sin teléfono | Se muestra el mensaje de validación y no se guarda |
+| Confirmar pedido válido | Se guarda pedido y detalle, bajan las existencias y se muestra el código |
+| Encargado entra a `/cierre/listado` | Se muestra la página de acceso denegado |
+| Avanzar un pedido entregado | Se informa que el pedido ya fue entregado |
+| Cambiar el idioma a inglés | Menú, botones y mensajes cambian a inglés |
+| Generar dos cierres el mismo día | Se rechaza el segundo cierre |
+| Abrir una dirección inexistente | Se muestra la página de error con el código 404 |
 
 ## Trabajo por ramas
 Ver [ACUERDO_RAMAS.md](ACUERDO_RAMAS.md). Cada historia se trabaja en una rama `feature/...` y se integra a `develop` por Pull Request revisado por otro integrante.
