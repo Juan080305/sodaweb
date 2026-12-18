@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <body>
+        <!-- Fragmento con el historial de cierres diarios (tarea programada) -->
+        <section th:fragment="listado" class="p-3">
+            <div class="row p-3">
+                <div class="col-md-9">
+                    <div class="card p-2">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">[[#{cierre.listado}]]</h4>
+                            <form th:action="@{/cierre/generar}" method="post">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-cash-register"></i> [[#{cierre.generar}]]
+                                </button>
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted"><i class="fa-solid fa-clock"></i> [[#{cierre.explicacion}]]</p>
+                            <div th:if="${cierres != null and !cierres.empty}" class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead><tr>
+                                            <th>[[#{cierre.fecha}]]</th>
+                                            <th>[[#{cierre.pedidos}]]</th>
+                                            <th>[[#{cierre.entregados}]]</th>
+                                            <th>[[#{cierre.pendientes}]]</th>
+                                            <th>[[#{cierre.totalVendido}]]</th>
+                                            <th>[[#{cierre.origen}]]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="c : ${cierres}">
+                                            <td>[[${#temporals.format(c.fecha, 'dd/MM/yyyy')}]]</td>
+                                            <td>[[${c.cantidadPedidos}]]</td>
+                                            <td>[[${c.cantidadEntregados}]]</td>
+                                            <td>
+                                                <span class="badge" th:classappend="${c.cantidadPendientes > 0} ? 'text-bg-warning' : 'text-bg-success'">
+                                                    [[${c.cantidadPendientes}]]</span>
+                                            </td>
+                                            <td class="fw-bold text-nowrap" th:text="'₡' + ${#numbers.formatDecimal(c.totalVendido, 1, 'WHITESPACE', 0, 'POINT')}"></td>
+                                            <td>
+                                                <span class="badge" th:classappend="${c.origen == 'Automatico'} ? 'text-bg-info' : 'text-bg-secondary'"
+                                                      th:text="#{${'cierre.origen.' + c.origen}}"></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center p-2" th:if="${cierres == null or cierres.empty}">
+                                <span>[[#{cierre.vacio}]]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-success text-white mb-3">
+                        <div class="card-body"><h3>[[#{cierre.totalVendido}]]</h3>
+                            <h4 class="fs-4"><i class="fa-solid fa-sack-dollar"></i> <span th:text="'₡' + ${#numbers.formatDecimal(totalVendido, 1, 'WHITESPACE', 0, 'POINT')}"></span></h4>
+                        </div>
+                    </div>
+                    <div class="card text-center bg-info text-white mb-3">
+                        <div class="card-body"><h3>[[#{cierre.total}]]</h3>
+                            <h4 class="fs-2"><i class="fa-solid fa-calendar-check"></i> [[${totalCierres}]]</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

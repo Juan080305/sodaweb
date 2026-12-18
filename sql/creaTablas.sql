@@ -72,6 +72,19 @@ create table pedido (
   index ndx_estado (estado))
   ENGINE = InnoDB;
 
+-- Tabla del cierre diario: la llena la tarea programada (@Scheduled) al final del dia
+create table cierre_diario (
+  id_cierre INT NOT NULL AUTO_INCREMENT,
+  fecha DATE NOT NULL UNIQUE,
+  cantidad_pedidos INT NOT NULL DEFAULT 0,
+  cantidad_entregados INT NOT NULL DEFAULT 0,
+  cantidad_pendientes INT NOT NULL DEFAULT 0,
+  total_vendido DECIMAL(12,2) NOT NULL DEFAULT 0,
+  origen ENUM('Automatico', 'Manual') NOT NULL DEFAULT 'Automatico',
+  fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_cierre))
+  ENGINE = InnoDB;
+
 -- Tabla del detalle de cada pedido
 create table detalle_pedido (
   id_detalle INT NOT NULL AUTO_INCREMENT,
@@ -201,6 +214,7 @@ INSERT INTO ruta (ruta, id_rol) VALUES
 ('/categoria/**', 1),
 ('/proveedor/**', 1),
 ('/usuario/**', 1),
+('/cierre/**', 1),
 ('/pedido/listado', 2),
 ('/pedido/detalle/**', 2),
 ('/pedido/avanzar', 2);
